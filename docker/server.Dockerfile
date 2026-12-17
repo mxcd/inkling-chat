@@ -12,7 +12,7 @@ COPY ui/ ./
 RUN bun run build
 
 # The builder runs on the build platform and cross-compiles, so the arm64 image needs no emulation.
-FROM --platform=$BUILDPLATFORM golang:1.26@sha256:670bb5aa5349ae03b8516764718486f4f16399134bdc9acd0c46a23f043ab05c AS build
+FROM --platform=$BUILDPLATFORM golang:1.27@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS build
 WORKDIR /src
 # Dependencies in their own layer, before the source (DEP-002): a code change does not download them again.
 # A layer, not a cache mount: CI's layer cache keeps layers, but not cache mounts.
